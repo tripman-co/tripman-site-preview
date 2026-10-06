@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20260928b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261006">
 <!-- Google Analytics 4 — 測定ID取得後、この行の下のコメントを外し G-XXXXXXXXXX を実際のIDに差し替えてください
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
@@ -62,9 +62,9 @@
   <section class="subhead">
     <div class="wrap">
       <p class="eyebrow">Contact</p>
-      <h1>お問い合わせ</h1>
-      <p class="subhead__lead">案件のご相談、パートナー連携、その他のお問い合わせはこちらから。必要事項をご記入のうえ、送信してください。2〜3営業日を目安に返信いたします。</p>
-      <p class="subhead__comm">私たちは、業務にとどまらないコミュニケーション活用で、プロジェクトと組織を動かします。</p>
+      <h1 data-i18n="ct.1">お問い合わせ</h1>
+      <p class="subhead__lead" data-i18n="ct.2">案件のご相談、パートナー連携、その他のお問い合わせはこちらから。必要事項をご記入のうえ、送信してください。2〜3営業日を目安に返信いたします。</p>
+      <p class="subhead__comm" data-i18n="ct.3">私たちは、業務にとどまらないコミュニケーション活用で、プロジェクトと組織を動かします。</p>
     </div>
   </section>
 
@@ -74,38 +74,38 @@
 
       <form class="form" id="contactForm" action="https://script.google.com/macros/s/AKfycbxVy4QL6sJkfXiY4jv-kgJwCUv-RxAw7QzG_6KxsqDELsNOvT-fjWuG8B0VZhKqF68adA/exec" method="post" novalidate>
         <div class="form__row">
-          <label for="company">会社名</label>
+          <label for="company" data-i18n="ct.4">会社名</label>
           <input type="text" id="company" name="company" autocomplete="organization" maxlength="120">
         </div>
         <div class="form__row">
-          <label for="name">お名前<span class="req">必須</span></label>
+          <label for="name" data-i18n="ct.5">お名前<span class="req">必須</span></label>
           <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required>
         </div>
         <div class="form__row">
-          <label for="email">メールアドレス<span class="req">必須</span></label>
+          <label for="email" data-i18n="ct.6">メールアドレス<span class="req">必須</span></label>
           <input type="email" id="email" name="email" autocomplete="email" maxlength="160" required>
         </div>
         <div class="form__row">
-          <label for="tel">電話番号</label>
+          <label for="tel" data-i18n="ct.7">電話番号</label>
           <input type="tel" id="tel" name="tel" autocomplete="tel" maxlength="40">
         </div>
         <div class="form__row">
-          <label for="type">お問い合わせ種別<span class="req">必須</span></label>
+          <label for="type" data-i18n="ct.8">お問い合わせ種別<span class="req">必須</span></label>
           <select id="type" name="type" required>
-            <option value="">選択してください</option>
-            <option value="案件紹介">案件紹介</option>
-            <option value="プロジェクトマネジメント・業務変革コンサルティングのご相談">プロジェクトマネジメント・業務変革コンサルティングのご相談</option>
-            <option value="採用">採用</option>
-            <option value="その他">その他</option>
+            <option value="" data-i18n="ct.9">選択してください</option>
+            <option value="案件紹介" data-i18n="ct.10">案件紹介</option>
+            <option value="プロジェクトマネジメント・業務変革コンサルティングのご相談" data-i18n="ct.11">プロジェクトマネジメント・業務変革コンサルティングのご相談</option>
+            <option value="採用" data-i18n="ct.12">採用</option>
+            <option value="その他" data-i18n="ct.13">その他</option>
           </select>
         </div>
         <div class="form__row">
-          <label for="message">お問い合わせ内容<span class="req">必須</span></label>
+          <label for="message" data-i18n="ct.14">お問い合わせ内容<span class="req">必須</span></label>
           <textarea id="message" name="message" maxlength="4000" required></textarea>
         </div>
         <div class="form__row form__consent">
           <input type="checkbox" id="consent" name="consent" value="1" required>
-          <label for="consent" style="font-weight:400;margin:0">
+          <label for="consent" style="font-weight:400;margin:0" data-i18n="ct.15">
             <a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します<span class="req">必須</span>
           </label>
         </div>
@@ -117,14 +117,14 @@
         </div>
         <input type="hidden" name="ts" id="ts" value="">
 
-        <button type="submit" class="btn btn--primary" id="submitBtn">送信する
+        <button type="submit" class="btn btn--primary" id="submitBtn" data-i18n="ct.16">送信する
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </form>
 
       <div id="formOk" class="form__ok" hidden>
-        <h2>送信ありがとうございます。</h2>
-        <p>担当者より2〜3営業日以内にご連絡します。控えのメールをお送りしましたので、あわせてご確認ください。</p>
+        <h2 data-i18n="ct.17">送信ありがとうございます。</h2>
+        <p data-i18n="ct.18">担当者より2〜3営業日以内にご連絡します。控えのメールをお送りしましたので、あわせてご確認ください。</p>
       </div>
     </div>
   </section>

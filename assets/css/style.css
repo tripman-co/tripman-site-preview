@@ -1069,6 +1069,13 @@ button { font-family: inherit; }
   .nowrap-lead { white-space: normal; }
 }
 
+/* English copy is longer than the Japanese it replaces: let the
+   Japanese-sized single-line rules wrap instead of overflowing */
+html[lang="en"] .nowrap-lead,
+html[lang="en"] .case h3,
+html[lang="en"] .cards--pair .card__ttl > span,
+html[lang="en"] #partner .h2 { white-space: normal !important; }
+
 /* line break shown on desktop/tablet only; treated as a space on mobile */
 .br-desktop { display: none; }
 @media (min-width: 601px) {

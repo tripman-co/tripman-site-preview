@@ -114,7 +114,32 @@
 
   // capture original (JA) text as authored in the HTML
   var i18nEls = document.querySelectorAll('[data-i18n]');
-  i18nEls.forEach(function (el) { el.setAttribute('data-i18n-ja', el.innerHTML.trim()); });
+  i18nEls.forEach(function (el) {
+    el.setAttribute('data-i18n-ja', el.innerHTML.trim());
+    // keep arrow icons etc. when the text is swapped for a translation
+    var svgs = '';
+    Array.prototype.forEach.call(el.children, function (c) {
+      if (c.tagName.toLowerCase() === 'svg') svgs += c.outerHTML;
+    });
+    if (svgs) el.setAttribute('data-i18n-svg', svgs);
+  });
+
+  // text of a keyed element in the given dictionary (null if untranslated)
+  function translated(el, dict) {
+    var key = el.getAttribute('data-i18n');
+    if (!dict || !Object.prototype.hasOwnProperty.call(dict, key) || !dict[key]) return null;
+    var svg = el.getAttribute('data-i18n-svg');
+    return dict[key] + (svg ? ' ' + svg : '');
+  }
+  function renderI18n(el) {
+    var t = current === 'ja' ? null : translated(el, dicts[current]);
+    el.innerHTML = t !== null ? t : el.getAttribute('data-i18n-ja');
+  }
+  // form messages that are set from script rather than markup
+  function tr(key, ja) {
+    var d = dicts.en;
+    return (current === 'en' && d && d[key]) ? d[key] : ja;
+  }
 
   function loadDict(lang) {
     if (dicts[lang]) return Promise.resolve(dicts[lang]);
@@ -141,9 +166,9 @@
     loadDict(lang).then(function (dict) {
       var missing = 0;
       i18nEls.forEach(function (el) {
-        var key = el.getAttribute('data-i18n');
-        if (dict && Object.prototype.hasOwnProperty.call(dict, key) && dict[key]) {
-          el.innerHTML = dict[key];
+        var t = translated(el, dict);
+        if (t !== null) {
+          el.innerHTML = t;
         } else {
           el.innerHTML = el.getAttribute('data-i18n-ja'); // fallback to Japanese
           missing++;
@@ -247,12 +272,12 @@
       });
 
       if (firstBad) {
-        showErr('未入力の項目があるか、HTMLタグ・スクリプトのような入力が含まれています。赤枠の項目をご確認ください。');
+        showErr(tr('ct.msg.required', '未入力の項目があるか、HTMLタグ・スクリプトのような入力が含まれています。赤枠の項目をご確認ください。'));
         firstBad.focus();
         return;
       }
 
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '送信中…'; }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = tr('ct.btn.sending', '送信中…'); }
 
       // Apps Script's own redirect (script.google.com -> script.googleusercontent.com)
       // doesn't carry CORS headers, so a normal cross-origin fetch can't read the
@@ -269,8 +294,8 @@
           if (okBox) { okBox.hidden = false; okBox.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); }
         })
         .catch(function () {
-          showErr('通信エラーが発生しました。時間をおいて再度お試しいただくか、info@tripman.co.jp までご連絡ください。');
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '送信する'; }
+          showErr(tr('ct.msg.network', '通信エラーが発生しました。時間をおいて再度お試しいただくか、info@tripman.co.jp までご連絡ください。'));
+          if (submitBtn) { submitBtn.disabled = false; renderI18n(submitBtn); }
         });
     });
   }
