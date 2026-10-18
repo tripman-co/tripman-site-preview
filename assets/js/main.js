@@ -290,6 +290,10 @@
       // separate, longstanding Apps Script bug decoding non-ASCII multipart bodies.
       fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
         .then(function () {
+          // GA4: count a completed inquiry (no personal data; only the fixed category choice)
+          if (typeof gtag === 'function') {
+            gtag('event', 'generate_lead', { form_name: 'contact', inquiry_type: fields.type.value });
+          }
           form.hidden = true;
           if (okBox) { okBox.hidden = false; okBox.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); }
         })
